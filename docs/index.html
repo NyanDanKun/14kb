@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проверка веса · 14KB</title>
+<meta name="theme-color" content="#fffbef">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="check.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="https://github.com/NyanDanKun/14kb"><img src="favicon.svg" alt=""><img src="14kb.svg" alt="14KB"></a>
+  <nav aria-label="Выберите проект"><a href="#room">Комната</a><a href="#league">Сайт лиги</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="results">
+    <p class="label"><span class="flag" aria-hidden="true"></span>Проверка веса</p>
+    <h1>Комната со шторами</h1>
+    <div class="result"><strong id="total">…</strong> байт</div>
+    <div class="sub">после сжатия Brotli 11</div>
+    <div class="meter" aria-hidden="true"></div>
+    <div class="row"><span>Лимит пяти автобусов</span><b>434 000 Б</b></div>
+    <div class="row"><span>Осталось</span><b id="remaining">…</b></div>
+    <div class="row"><span>HTML до сжатия</span><b id="original">…</b></div>
+    <p id="status" role="status">Сверяем файлы…</p>
+    <div class="actions"><a id="demo" href="https://nyandankun.github.io/curtain-room/" target="_blank" rel="noopener">Открыть сцену ↗</a><a id="repo" href="https://github.com/NyanDanKun/curtain-room">Код на GitHub ↗</a></div>
+  </div>
+  <section aria-label="Первый кадр">
+    <div class="screen">
+      <div class="bar"><span><i></i><i></i><i></i></span>Первые 14 000 байт</div>
+      <div id="stage"><iframe title="Предпросмотр первых 14 КБ" sandbox="allow-scripts" tabindex="-1"></iframe></div>
+    </div>
+    <p class="caption">Кадр собран из начала того же потока Brotli. В нём ещё нет всей логики сцены.</p>
+  </section>
+  <details>
+    <summary>Как проверить результат самостоятельно</summary>
+    <p>Здесь измеряется один сжатый HTML. Браузер считает байты в <a id="packed" download>готовом файле Brotli</a>, распаковывает его и сверяет каждый байт с <a id="raw">index.html на GitHub</a> из коммита <a id="commit"></a>. Для кадра отдельно распаковываются только первые 14 000 байт.</p>
+    <p>SHA-256 исходного HTML <code id="sha"></code></p>
+    <p>Для независимого замера скачайте <a id="zip">ZIP проекта</a>, распакуйте и откройте терминал в папке с index.html. Выполните <code>node verify.mjs</code> с Node.js 24.15.0. Скрипт заново сожмёт HTML. Команда <code>node verify.mjs --preview</code> покажет загрузку с паузой на 14 КБ.</p>
+    <p>В бюджет не входят инструменты проверки, заголовки HTTP и архив исходников. Хостинг может использовать другой способ сжатия. Автобусы обозначают условные порции данных конкурса.</p>
+    <p><a href="https://github.com/NyanDanKun/14kb/tree/main/docs">Код проверки</a> · <a href="vendor/LICENSE-MIT.txt">Brotli-декодер</a></p>
+  </details>
+  <noscript>Для проверки в браузере включите JavaScript. Можно также скачать репозиторий и выполнить node verify.mjs.</noscript>
+</main>
+</body></html>
