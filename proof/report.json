@@ -1,0 +1,142 @@
+{
+  "node": "v24.15.0",
+  "brotliVersion": "1.2.0",
+  "brotliQuality": 11,
+  "htmlBytes": 105044,
+  "brotliBytes": 54688,
+  "gzip6Bytes": 61062,
+  "sha256": "863541b80e915130f8483e1729f90669f61c14b1250a2236d2b1ed9c043d9120",
+  "brotliSha256": "d491a55413e07a9aa2290e5f556d4379eb7b2525c731ce6b108999e0df258fdb",
+  "gzip6Sha256": "a4c3a59887c2fa23b0a1195208b81c2851f7fd3646e6273a8a96595e5f43a76c",
+  "roundTrip": true,
+  "budget": 434000,
+  "remaining": 379312,
+  "bytesAtFirstFrame": 14000,
+  "method": "Local HTTP/1.1, same-origin viewport iframe. One Brotli stream held open after 14,000 body bytes unless the whole file fits. Screenshots from Chromium compositor. Touch viewport is emulated. API status stubbed. A nonblank screenshot still needs visual review.",
+  "tests": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "errors": [],
+      "requests": [
+        "/_frame",
+        "/"
+      ],
+      "external": [],
+      "first": {
+        "url": "/",
+        "readyState": "loading",
+        "body": true,
+        "heading": "Лига пяти автобусов",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollWidth": 1440,
+        "overflowX": false,
+        "fcpMs": 36,
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "image": "desktop-first.png",
+        "rgbDeviation": [
+          81.09,
+          73.97,
+          72.74
+        ],
+        "nonBlank": true
+      },
+      "holdMs": 858,
+      "full": {
+        "url": "/",
+        "readyState": "complete",
+        "body": true,
+        "heading": "Лига пяти автобусов",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollWidth": 1440,
+        "overflowX": false,
+        "fcpMs": 36,
+        "encodedBodySize": 54688,
+        "decodedBodySize": 105044,
+        "image": "desktop-full.png",
+        "rgbDeviation": [
+          81.39,
+          74.44,
+          73.16
+        ],
+        "nonBlank": true
+      },
+      "interaction": {
+        "action": "click",
+        "total": "5-й автобус • 14 + 28 + 56 + 112 + 224 = 434 КБ"
+      }
+    },
+    {
+      "name": "phone",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "errors": [],
+      "requests": [
+        "/_frame",
+        "/"
+      ],
+      "external": [],
+      "first": {
+        "url": "/",
+        "readyState": "loading",
+        "body": true,
+        "heading": "Лига пяти автобусов",
+        "viewport": [
+          390,
+          844
+        ],
+        "scrollWidth": 390,
+        "overflowX": false,
+        "fcpMs": 28,
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "image": "phone-first.png",
+        "rgbDeviation": [
+          83.86,
+          78.82,
+          77.62
+        ],
+        "nonBlank": true
+      },
+      "holdMs": 842,
+      "full": {
+        "url": "/",
+        "readyState": "complete",
+        "body": true,
+        "heading": "Лига пяти автобусов",
+        "viewport": [
+          390,
+          844
+        ],
+        "scrollWidth": 390,
+        "overflowX": false,
+        "fcpMs": 28,
+        "encodedBodySize": 54688,
+        "decodedBodySize": 105044,
+        "image": "phone-full.png",
+        "rgbDeviation": [
+          83.86,
+          78.82,
+          77.62
+        ],
+        "nonBlank": true
+      },
+      "interaction": {
+        "action": "tap",
+        "total": "5-й автобус • 14 + 28 + 56 + 112 + 224 = 434 КБ"
+      }
+    }
+  ],
+  "chromium": "153.0.8010.12",
+  "ok": true
+}

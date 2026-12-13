@@ -1,0 +1,5 @@
+# Hashes cover the exact bytes of the release and of the build inputs.
+* -text
+*.webp binary
+*.png binary
+*.jpg binary

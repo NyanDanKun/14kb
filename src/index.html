@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14KB — Лига пяти автобусов</title>
+<meta name="description" content="Конкурс интерактивных веб-сцен. Покажи первый кадр за 14 КБ и умести весь проект в 434 КБ. Правила, промт для ИИ, проверка размера и работы участников.">
+<meta name="theme-color" content="#fffbef"><link rel="icon" href="data:image/svg+xml,[[icon]]">
+<style>[[css]]</style>
+</head>
+<body id="top">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="arrow" viewBox="0 0 16 16"><path d="M3 2h11v11h-2V6h-2v2H8v2H6v2H4v2H2v-2h2v-2h2V8h2V6h2V4H3z"/></symbol>
+<symbol id="right" viewBox="0 0 16 16"><path d="M8 2h2v2h2v2h2v1h2v2h-2v1h-2v2h-2v2H8v-2h2v-2h2V9H0V7h12V6h-2V4H8z"/></symbol>
+<symbol id="copy" viewBox="0 0 18 18"><path fill-rule="evenodd" d="M1 1h12v3h-2V3H3v8h1v2H1zm5 5h11v11H6zm2 2v7h7V8z"/></symbol>
+<symbol id="close" viewBox="0 0 16 16"><path d="M2 2h2v2h2v2h4V4h2V2h2v2h-2v2h-2v4h2v2h2v2h-2v-2h-2v-2H6v2H4v2H2v-2h2v-2h2V6H4V4H2z"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+ <a href="#top" class="brand" aria-label="14KB, в начало"><img src="data:image/svg+xml,[[icon]]" alt="">[[logo]]</a>
+ <nav id="nav" aria-label="Разделы">
+  <a href="#rules">Правила</a><a href="#gallery">Работы</a><button data-dialog="ai">Промт для ИИ</button><button data-dialog="weight">Проверить вес</button>
+ </nav>
+ <button class="btn dark enter" data-dialog="apply">Подать работу <svg><use href="#arrow"/></svg></button>
+ <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 20 20"><path d="M1 3h18v2H1zm0 6h18v2H1zm0 6h18v2H1z"/></svg></button>
+</div></header>
+<main>
+<section class="hero">
+ <canvas id="land" aria-hidden="true"></canvas>
+ <div class="wrap poster">
+  <div class="caption">
+   <div class="edition"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M1 1h2v18H1zm2 0h16v12H3z"/><path fill="#fffcef" d="M7 1h4v4H7zm8 0h4v4h-4zM3 5h4v4H3zm8 0h4v4h-4zm-4 4h4v4H7zm8 0h4v4h-4z"/></svg>Веб-конкурс <i></i> Сезон 01</div>
+   <h1><span style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Лига пяти автобусов</span>[[title]]</h1>
+   <p>Создай интерактивную веб‑сцену, которая удивит одним действием и&nbsp;уместится в&nbsp;<b>434&nbsp;КБ.</b></p>
+   <div class="actions"><button class="btn yellow" data-dialog="ai"><svg viewBox="0 0 18 18"><path d="M7 0h2v4h2v2h2v1h3v2h-3v1h-2v2H9v4H7v-4H5v-2H3V9H0V7h3V6h2V4h2zM14 12h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg>Взять промт</button>
+   <a class="btn white" href="#rules">Как участвовать<svg style="transform:rotate(90deg)"><use href="#right"/></svg></a></div>
+  </div>
+  <button class="vehicle" id="vehicle" aria-label="Посигналить на автобусе" title="Бип-бип!"><canvas id="bus" width="176" height="86"></canvas><span class="beep">Бип-бип!</span></button>
+ </div>
+</section>
+<script>[[art]]</script>
+<!--end-hero-->
+<style>[[rest]]</style>
+<section class="wrap highway" id="rules">
+ <div class="intro"><h2>Почему пять автобусов?</h2><p>Представь, что браузер получает данные порциями. Первый автобус везёт 14&nbsp;КБ. В&nbsp;каждый следующий помещается вдвое больше.</p></div>
+ <div class="stops" aria-label="Вместимость автобусов в килобайтах"></div>
+ <div class="explain"><span id="trip" aria-live="polite"></span><details><summary>При чём тут TCP?</summary><div>Шкала вдохновлена стартом передачи данных в TCP. Мы взяли условные 14 КБ и удваиваем объём на каждом шаге. Реальная сеть может работать иначе. Для конкурса важны две отметки — первый кадр за 14 КБ и вся работа до 434 КБ.</div></details></div>
+</section>
+<section class="ruleband"><div class="wrap cols">
+ <div><span class="tag">Сезон 01</span><h2>Покажи то, чего обычно не&nbsp;видно</h2>
+ <p>Разбери объектив, проведи электричество через город или поверни созвездие боком. Тема для вдохновения. Можно придумать свою.</p><button data-dialog="apply" class="btn yellow">Подать работу <svg><use href="#arrow"/></svg></button></div>
+ <ol>
+ <li><h3>Один выразительный жест</h3>Пусть зритель сам откроет главный эффект и сможет его повторить. Проверь мышь и касание.</li>
+ <li><h3>Один файл index.html</h3>Включи в файл код, графику и звук. Всё должно работать без сети. Технологии любые, ИИ разрешён.</li>
+ <li><h3>Первый кадр за 14 КБ</h3>Покажи часть замысла, пока остальная сцена загружается. Одного индикатора недостаточно.</li>
+ <li><h3>До 434 КБ после сжатия</h3>Считаем 434 000 байт после Brotli 11. В них уже входят первые 14 000. <button class="link" data-dialog="weight">Проверить вес</button></li>
+ </ol></div></section>
+<section class="wrap gallery" id="gallery">
+ <h2>Работы лиги</h2>[[projects]]<article class="show">
+ <a class="photo" href="./room.html" target="_blank" rel="noopener"><img src="[[photo]]" loading="lazy" width="850" height="478" alt="Открыть демо с портьерами и солнечным светом в гостиной"><span aria-hidden="true">▶</span></a>
+ <div><div class="tag">Демо организатора</div><h3>Как шторы меняют свет</h3>
+ <p>Потяни за край шторы и посмотри, как меняется свет на диване. Нажми на крепление, чтобы рассмотреть механизм вблизи.</p>
+ <div class="size"><b>414 701</b> / 434 000 байт</div><meter value="414701" min="0" max="434000">95,6%</meter>
+ <a class="btn dark" href="./room.html" target="_blank" rel="noopener">Открыть сцену <svg><use href="#arrow"/></svg></a></div></article>
+ <div class="outro"><p>Есть свой проект? После проверки добавим отобранные работы в галерею.</p><button class="link" data-dialog="apply">Отправить на проверку&nbsp; ↗</button></div>
+</section>
+</main>
+<footer><div class="wrap foot"><a href="#top" class="brand" aria-label="14KB, в начало">[[logo]]</a><span>Лига пяти автобусов · 2026</span><a href="#top">Наверх ↑</a></div></footer>
+<dialog id="ai" aria-labelledby="at"><h2 id="at">Промт для ИИ</h2><p>Скопируй текст в новый чат и добавь свою идею. ИИ предложит три варианта, поможет собрать сцену и посчитать её вес.</p>
+<textarea id="prompt" aria-label="Текст промта" readonly spellcheck="false">[[prompt]]</textarea>
+<div class="actions"><button class="btn yellow" id="copyBtn"><svg><use href="#copy"/></svg>Скопировать промт</button><button class="link" id="download">Скачать .txt</button></div>
+<div class="msg" aria-live="polite"></div></dialog>
+<dialog id="weight" aria-labelledby="wt"><h2 id="wt">Проверить вес</h2>
+<p>Выбери готовый HTML до 6 МБ. Сервер сожмёт его в памяти с Brotli 11 и покажет, сколько места осталось. Файл не сохраняется.</p>
+<input type="file" id="htmlfile" accept=".html,.htm,text/html" hidden>
+<button class="drop" id="drop"><svg viewBox="0 0 24 24"><path d="M4 1h11v3h3v3h3v16H4zm2 2v18h13V9h-6V3zM8 15h2v-2h2v-2h1v2h2v2h2v1h-4v3h-2v-3H8z" fill-rule="evenodd"/></svg><b>Выбрать файл</b>или перетащить его сюда</button>
+<div class="msg" role="status"></div>
+<div id="balance" hidden><div class="size"></div><meter max="434000" min="0"></meter><p></p></div>
+<details><summary>Как проверить первый кадр?</summary><p>Это отдельная проверка. Попроси ИИ остановить передачу после 14 000 байт того же потока Brotli и сделать снимок в браузере до продолжения. Инструкция включена в промт.</p><button class="link" data-dialog="ai">Открыть промт</button></details>
+</dialog>
+<dialog id="apply" aria-labelledby="apt"><h2 id="apt">Подать работу</h2>
+<form><p>Размести сцену на GitHub Pages. Пришли две ссылки, чтобы мы могли проверить именно эту версию.</p>
+<label>Название<input name="title" maxlength="100" required placeholder="Свет в окне"></label>
+<label>Псевдоним автора<input name="author" required maxlength="80" placeholder="Твой ник"></label>
+<label>Ссылка на демо<input type="url" name="demo" required maxlength="2048" placeholder="https://автор.github.io/проект/"></label>
+<label>Ссылка на index.html в коммите<input type="url" required name="source" maxlength="2048" placeholder="https://github.com/…/blob/…/index.html"></label>
+<small>Открой файл на GitHub и нажми клавишу Y. Скопируй адрес из браузера. На телефоне можно выбрать Copy permalink.</small>
+<label>Что попробовать?<input name="gesture" maxlength="300" required placeholder="Потяни за край шторы"></label>
+<small>После отбора в галерее могут появиться название, ник, описание и ссылки. Не указывай личные данные.</small>
+<button class="btn yellow">Отправить заявку <svg><use href="#arrow"/></svg></button></form>
+<div class="msg" role="status"></div>
+</dialog>
+<template id="xbtn"><button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></template>
+<script>[[ui]]</script></body></html>
+
