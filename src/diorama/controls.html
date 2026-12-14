@@ -1,0 +1,112 @@
+<div class="places" aria-label="Здания города">
+ <button id="mail" class="pin" data-dialog="apply" aria-label="Почта — подать работу"><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Почта</span></button>
+ <button id="depot" class="pin" data-open="rules" aria-label="Депо — правила"><span><svg viewBox="0 0 24 24"><path d="M5 21V4m0 1C11 0 13 9 20 4v10c-7 5-9-4-15 1"/></svg>Правила</span></button>
+ <button id="museum" class="pin" data-open="gallery" aria-label="Фабрика — работы"><span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.3"/><path d="M4 17l5-4 3 2 4-5 5 6"/></svg>Работы</span></button>
+ <button id="tower" class="pin" data-open="rating" aria-label="Башня — рейтинг проектов"><span><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4c0 4 1 6 5 6m7-6h4c0 4-1 6-5 6M12 13v6m-4 1h8"/></svg>Рейтинг</span></button>
+ <button id="hall" class="pin" data-open="ai" aria-label="Мэрия — промт для ИИ"><span><svg viewBox="0 0 24 24"><path d="M2 9h20L12 3zM5 12v6m5-6v6m4-6v6m5-6v6M3 21h18"/></svg>Промт</span></button>
+ <button id="pier" title="Речной причал" aria-label="Приблизить речной причал"><svg viewBox="0 0 24 24"><path d="M6 11V6h12v5M12 6V3M4 13l8-3 8 3-3 5-5-2-5 2-3-5Zm-1 7 4 1 5-2 5 2 4-1"/></svg></button>
+ <button id="vehicle" aria-label="Ехать на автобусе"></button>
+</div>
+<div id="vistas" class="dock" role="group" aria-label="Виды города" hidden>
+ <button id="west" aria-label="Предыдущий вид"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+ <strong aria-live="polite">Весь город</strong>
+ <button id="east" aria-label="Следующий вид"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="bottom">
+ <div class="dock overview">
+ <button id="routes" data-dialog="lines" title="Маршруты и транспорт" aria-label="Маршруты и транспорт"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="18" rx="4"/><path d="M4 6h16M4 14h16M7 20v2m10-2v2M8 17h.5m7 0h.5"/></svg><span>Маршруты</span></button><i></i>
+ <button id="plan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><rect x="8" y="9" width="8" height="6" rx="1"/></svg><span>Панорама</span></button>
+ </div>
+ <button id="stroll" hidden title="Перетащите человечка на улицу или нажмите, чтобы выбрать место"><svg viewBox="0 0 28 36" aria-hidden="true"><g id="traveller" fill="#ffc445" stroke="none"><ellipse cx="14" cy="32.5" rx="11" ry="2.35" fill="#fff" opacity=".27"/><circle cx="14" cy="5" r="4.4"/><path d="M8 10Q14 8 20 10L23 20Q23.5 23 20 22L18 16L18.6 30Q18.8 33 15 32L14 22L13 32Q9.2 33 9.4 30L10 16L8 22Q4.5 23 5 20Z"/><path d="M9 10Q14 12 19 10L20 13Q14 15 8 13L4 16L2 13Z" fill="#f06a40"/></g></svg>Гулять по городу<svg viewBox="0 0 12 22" aria-hidden="true"><path d="M3 4h.01M9 4h.01M3 11h.01M9 11h.01M3 18h.01M9 18h.01" stroke-width="3.1"/></svg></button>
+ <div id="ride" hidden>
+   <button id="prev" aria-label="Предыдущий рейс"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+   <div><i></i><b></b></div>
+   <button id="next" aria-label="Следующий рейс"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+ </div>
+ <div class="dock tools">
+  <button id="out" aria-label="Отдалить" title="Отдалить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button id="in" aria-label="Приблизить" title="Приблизить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  <i></i><button id="pause" aria-label="Пауза" title="Пауза"><svg viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 6v12m8-12v12"/></svg></button>
+ </div>
+</div>
+<div id="ridebar" hidden>
+ <button id="rideExit">← &nbsp;В город</button>
+ <div id="location"><strong></strong><small></small></div>
+</div>
+<article id="noticePage" hidden aria-label="Промт на стене мэрии">
+ <small>МЭРИЯ &nbsp; / &nbsp; 14 КБ &nbsp; · &nbsp; СЕЗОН 01</small>
+ <h2>Промт для ИИ</h2><p></p>
+ <div><button id="readPage">Читать полностью</button><button id="wallCopy"><svg><use href="#copy"/></svg><span>Скопировать</span></button></div>
+</article>
+<section id="walkUI" hidden aria-label="Прогулка по городу">
+ <button id="leave" class="dock"><span>← &nbsp;В город</span></button>
+ <div id="pick" hidden>
+  <div id="pickTitle"><strong>С какой улицы начнём?</strong><small>Нажми на тротуар или выбери точку</small></div>
+  <div id="stops"></div>
+  <div id="dropPin" hidden><svg viewBox="0 0 28 36"><use href="#traveller"/></svg><span></span></div>
+ </div>
+ <div id="street" tabindex="-1" aria-label="Прогулка. WASD или стрелки — идти, Shift — бежать, мышь — обзор, Escape — вернуть курсор, M — карта." hidden>
+  <div id="quarter" class="dock"><i></i><span></span></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bandit" viewBox="0 0 48 48">
+   <circle cx="24" cy="25" r="21" fill="#d27a29" stroke="#1a2a42" stroke-width="2"/><circle cx="24" cy="23" r="20" fill="#ffc560"/>
+   <path d="M16 9l6 1-1 5-5-1zm13 2 5-2 2 5-4 2zM11 33l4-1 2 4-4 2zm21 1 4-2 2 4-6 2z" fill="#90401f"/>
+   <path d="M2 18q22-4 44 0v10q-11 7-22 1-10 6-22-1z" fill="#182745"/>
+   <g fill="white"><ellipse cx="16" cy="23" rx="6" ry="5"/><ellipse cx="32" cy="23" rx="6" ry="5"/></g>
+   <g fill="#162443"><circle cx="18" cy="23" r="3"/><circle cx="34" cy="23" r="3"/></g>
+   <path d="M21 35q4 3 8-2" fill="none" stroke="#271d29" stroke-width="2" stroke-linecap="round"/>
+  </symbol></svg>
+  <button id="hunt" hidden><svg aria-hidden="true"><use href="#bandit"/></svg><span></span><kbd>F</kbd></button>
+  <div id="tracker" hidden><i></i><b></b></div>
+  <div id="prize" role="status"></div>
+  <div id="caught" hidden>
+   <div class="stack">
+    <span id="askCookie"></span>
+    <button id="removeCookie"><b></b><kbd>ЛКМ</kbd></button>
+    <i></i>
+   </div>
+  </div>
+  <button id="cache" hidden><i>✦</i><span>Дробовик</span><kbd>E</kbd></button>
+  <div id="wave" hidden>
+   <svg aria-hidden="true"><use href="#bandit"/></svg><b>Раскрошено</b><strong>0</strong>
+   <button id="mute" title="Выключить звук (V)" aria-label="Без звука" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path d="M16 8q3 4 0 8m3-11q5 7 0 14"/><path d="M16 9l6 6m0-6-6 6"/></svg></button>
+  </div>
+  <button id="fire" hidden aria-label="Выстрел"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="11"/><circle cx="18" cy="18" r="2"/><path d="M18 1v9m0 16v9M1 18h9m16 0h9"/></svg></button>
+  <button id="restart" class="dock" hidden>▶ &nbsp;<span>Запустить транспорт</span></button>
+  <button id="outside" hidden>← На улицу <kbd>Q</kbd></button>
+  <div id="altimeter" hidden></div>
+  <button id="map" aria-label="Выбрать другую улицу" title="Выбрать другую улицу"><canvas width="248" height="248"></canvas><span>Карта</span></button>
+  <div id="pad" role="group" aria-label="Джойстик движения"><svg viewBox="0 0 100 100"><path d="m44 16 6-6 6 6M44 84l6 6 6-6M16 44l-6 6 6 6m68-12 6 6-6 6"/></svg><i></i></div>
+  <div id="guide"><button id="board" hidden><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M5 18h8l5-6m1 6L16 4h-4"/></svg><b></b><kbd>E</kbd></button>
+    <button id="cityDesk" hidden>Промт для ИИ <kbd>P</kbd></button>
+    <button id="usePlace" hidden><span></span><kbd>E</kbd></button>
+    <div id="hint"><span></span></div>
+  </div>
+ </div>
+</section>
+</main>
+<dialog id="assembly" aria-label="Как собран город" data-parts="[[parts]]" data-poster="[[poster]]">
+ <section>
+  <div class="totalBytes"><b>≈ [[mass]] <small>/ 200 КБ</small></b><a href="https://github.com/NyanDanKun/14kb#readme" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <div id="cells" aria-label="Доли в общем размере страницы"></div>
+  <div class="units"><span>1 клетка ≈ 1 КБ</span><span>Brotli 11</span></div>
+  <div id="parts"></div>
+ </section>
+ <figure><figcaption>Обложка комнаты · ≈ [[poster]] КБ</figcaption></figure>
+ <aside>
+  <div aria-live="polite"><strong></strong><p></p></div>
+  <div class="deck"><button aria-label="Назад на шаг">←</button><button id="run"></button><button aria-label="Вперёд на шаг">→</button><i></i></div>
+ </aside>
+</dialog>
+<a id="showcase" href="./room.html" target="_blank" rel="noopener" hidden aria-label="Открыть комнату со шторами" title="Открыть комнату со шторами"></a>
+<button id="back" hidden>← &nbsp;В город</button>
+<button id="visit" hidden><svg viewBox="0 0 24 24"><path d="M12 4h8v16h-8M3 12h12m-5-5 5 5-5 5"/></svg><span></span></button>
+<dialog id="departures" aria-labelledby="timetableTitle">
+ <small>АВТОБУСНОЕ ДЕПО</small><h2 id="timetableTitle">Пять рейсов</h2>
+ <section aria-label="Вместимость рейса"></section>
+ <div class="ticket"><div><strong id="lineName"></strong><b id="lineLoad"></b><span id="lineTotal"></span></div><canvas id="lineMap" width="264" height="144" aria-hidden="true"></canvas></div>
+ <h3 id="lineTask"></h3><p id="lineDetail" aria-live="polite"></p>
+ <button id="boardTrip" class="btn yellow">Поехать этим рейсом <svg><use href="#right"/></svg></button>
+ <small>В лиге автобус обозначает порцию данных. Мы условно удваиваем её на каждом рейсе. В реальной сети размер и состав порций меняются.</small>
+</dialog>
+<dialog id="lines" aria-labelledby="linesTitle"><h2 id="linesTitle">Маршруты</h2><button id="tip" class="btn dark">Ближайший рейс →</button><div></div><h3>Служебный транспорт</h3><div></div></dialog>
+<dialog class="inside" id="station" aria-label="Правила лиги">

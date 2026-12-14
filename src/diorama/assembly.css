@@ -1,0 +1,57 @@
+nav [data-assembly]{background:#17324a;color:#fff4d7;font-size:14px;border-radius:24px;padding:9px 15px;white-space:nowrap}
+@media(min-width:941px) and (max-width:1130px){nav{font-size:14px;gap:1.65vw}.bar{padding-inline:2vw}}
+.assembling :is(header,#title,.bottom,.places,#showcase,#visit,#back,#vistas,#walkUI,#exhibition,#vehicle){visibility:hidden!important;pointer-events:none}
+.assembling #exhibition::backdrop{background:none}
+#assembly{inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none;padding:0;background:none;overflow:hidden;margin:0;color:white;--side:min(32vw,342px)}
+#assembly::backdrop{background:none;backdrop-filter:none}
+#assembly figure{margin:0;position:absolute;left:calc(50% + var(--side)/2);top:39%;transform:translate(-50%,-50%) rotate(-3deg);padding:9px;background:var(--cream);color:var(--ink);width:min(40%,57dvh);box-shadow:0 18px 48px #0a244859;border-radius:17px;z-index:-1;text-align:center;font-weight:700;font-size:clamp(12px,1.3vw,17px)}
+#assembly figure img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:8px}
+#assembly:not([data-step="0"]) figure{display:none}
+#assembly .close{background:var(--cream);color:var(--ink);width:42px;height:42px;top:24px;right:24px}
+#assembly :is(section,aside){position:absolute;background:#112b43f5;box-shadow:0 8px 40px #112b4333;border:1px solid #ffffff3d;border-radius:24px}
+#assembly section{width:var(--side);left:3vw;top:50%;transform:translateY(-50%);padding:clamp(15px,2vw,25px)}
+#assembly section:has(#cells){z-index:1}
+.totalBytes,.units,#assembly footer,.deck{display:flex;align-items:center;justify-content:space-between}
+.totalBytes b{font:bold clamp(21px,2vw,27px) Arial;letter-spacing:-1px}
+.totalBytes small{display:inline;font-size:17px;color:#bdd1e0;letter-spacing:0}
+.totalBytes a{font-size:14px;color:var(--sun);font-weight:700}
+#cells{margin:18px 0 9px;display:grid;grid-template-columns:repeat(20,1fr);gap:3px;cursor:pointer}
+#cells i,#parts button:before{aspect-ratio:1;border-radius:2px;background:#ffffff24}
+#cells i{box-shadow:inset 0 1px #ffffff44;position:relative}
+#cells i:hover{outline:1px solid white}
+.units,#assembly footer span{font-size:12px;color:#c2d5df}
+#parts{margin-block:16px}
+#parts button{display:flex;align-items:center;width:100%;gap:8px;padding:10px 7px;font-size:clamp(13px,1.1vw,16px);color:#d6e3ec;border-radius:9px}
+#parts button:before{content:'';width:10px;background:var(--t)}
+#parts b{margin-left:auto;font-variant-numeric:tabular-nums}
+#parts button:hover,#parts button[aria-pressed=true]{background:#ffffff1f;color:white}
+#parts button[aria-pressed=true] b{color:var(--tone)}
+#assembly footer{font-size:13px;padding-top:16px;border-top:1px solid #ffffff25;gap:5px;flex-wrap:wrap}
+#assembly aside{width:min(54%,610px);left:calc(50% + var(--side)/2);bottom:4%;transform:translateX(-50%);padding:19px 24px}
+#assembly strong{font-size:17px;color:var(--tone)}
+#assembly p{color:#fffef0;font-size:16px;line-height:1.38;margin:8px 0 15px}
+.deck{gap:6px}
+.deck button{height:35px;min-width:35px;border-radius:22px;background:#ffffff18;font-weight:bold}
+.deck #run{background:var(--sun);color:var(--ink);font-size:14px;padding-inline:14px}
+.deck i{height:5px;border-radius:8px;flex:1;margin-left:12px;background:linear-gradient(to right,var(--tone) calc(var(--progress)*100%),#ffffff25 0)}
+.assembling:has(#assembly[data-step="0"]) #preview{opacity:1;z-index:1}
+.assembling:has(#assembly[data-step="0"]) :is(#city,#fx){visibility:hidden}
+.assembling:has(#assembly[data-step="1"]) #city{clip-path:circle(var(--reveal) at 60% 55%)}
+@media(max-width:759px),(max-height:570px){
+ #assembly section{width:min(73%,252px);top:14px;left:14px;transform:none;padding:13px 17px;border-radius:18px}
+ #assembly figure{left:50%;top:51%;width:min(78%,50dvh)}
+ #assembly .close{right:14px;top:14px}
+ #assembly footer,#parts{display:none}
+ #assembly aside{bottom:max(13px,env(safe-area-inset-bottom));left:50%;width:min(94%,450px);padding:15px 16px;border-radius:18px}
+ #assembly strong{font-size:14px}
+ #assembly p{font-size:14px;margin:6px 0 12px}
+ #cells{margin:9px 0 6px;gap:2px}
+ .totalBytes small{font-size:14px}
+}
+@media(max-height:660px) and (min-width:760px){#parts{margin-block:7px}#parts button{padding-block:6px}}
+@media(max-height:570px) and (orientation:landscape){
+ #assembly section{width:220px;padding:11px}
+ #assembly figure{left:62%;top:30%;width:min(36%,53dvh)}
+ #assembly aside{left:auto;right:12px;transform:none;width:min(55%,440px);padding:10px 14px}
+ #assembly p{font-size:13px}
+}

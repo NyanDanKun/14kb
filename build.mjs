@@ -1,37 +1,16 @@
 import { readFileSync as read,writeFileSync as save,mkdirSync,copyFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { transformSync } from 'esbuild'
+import { build,transformSync } from 'esbuild'
 import { brotliCompressSync as br,brotliDecompressSync as un,constants } from 'node:zlib'
 import sharp from 'sharp'
+import {measure} from './budget.mjs'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
+const weather=process.env.CITY_WEATHER??'day'
+const out='dist'
+if(!['day','night','rain'].includes(weather))throw Error('CITY_WEATHER must be day, night or rain')
 const source=f=>read(f,'utf8').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n')
 const min=f=>transformSync(source('src/'+f),{loader:f.endsWith('css')?'css':'js',minify:true,charset:'utf8',target:'es2020',legalComments:'none'}).code.trim()
 const img=async (file,width,quality)=>'data:image/webp;base64,'+(await sharp(file).resize({width}).webp({quality}).toBuffer()).toString('base64')
-const glyphs={
- 'Л':[63,127,99,99,99,99,99,99,227,195],и:[0,0,99,99,103,111,123,115,99,99],г:[0,0,63,63,48,48,48,48,48,48],а:[0,0,62,127,3,63,99,99,127,63],
- п:[0,0,127,127,99,99,99,99,99,99],я:[0,0,63,127,99,99,127,63,115,99],т:[0,0,127,127,28,28,28,28,28,28],
- в:[0,0,126,127,99,126,127,99,127,126],о:[0,0,62,127,99,99,99,99,127,62],б:[31,62,96,126,127,99,99,99,127,62],
- у:[0,0,99,99,99,99,99,127,63,3,127,62],с:[0,0,62,127,99,96,96,99,127,62],
- ' ':[8],1:[12,28,60,12,12,12,63,63],4:[6,14,30,54,102,127,6,6],K:[99,103,110,124,124,110,103,99],B:[126,127,99,126,127,99,127,126]
-}
-function pixel(s,header=false){
- let x=0,code=''
- for(let a of s){
-  const m=glyphs[a],w=Math.max(...m).toString(2).length
-  if(a!==' ')m.forEach((row,y)=>{
-   for(let i=0;i<w;i++){
-    if(!(row&(1<<(w-1-i))))continue
-    let j=i
-    while(j+1<w && (row&(1<<(w-2-j))))j++
-    code+='M'+(x+i)+' '+y+'h'+(j+1-i)+'v1h-'+(j+1-i)+'Z'
-    i=j
-   }
-  })
-  x+=w+(header?1.4:1)
- }
- return '<svg aria-hidden="true" viewBox="0 0 '+(x-(header?1.4:1))+' '+(header?8:12)+'" fill="currentColor"><path d="'+code+'"/></svg>'
-}
-const logo=pixel('14KB',true)
 const prompt=source('src/prompt.txt').trimEnd()
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 // The input below is a separate list selected by the organizer. Never render the inbox.
@@ -43,21 +22,56 @@ const entries=JSON.parse(source('approved.json')).map(row=>{
  if(preview&&!/^[a-z0-9-]+\.(?:webp|jpg|png)$/.test(row.image))throw Error('Bad preview name')
  return {row,url:escape(url.href),preview}
 })
-// Pin the release thumbnail to avoid platform-dependent re-encoding.
-const photo='data:image/webp;base64,'+read('src/room-preview.webp').toString('base64')
-const tokens={logo,title:pixel('Лига пяти')+pixel('автобусов'),art:min('art.js'),css:min('base.css'),rest:min('rest.css'),ui:min('ui.js'),icon:encodeURIComponent(source('src/favicon.svg')),prompt:prompt.replaceAll('&','&amp;').replaceAll('<','&lt;'),photo}
+const compiled=await build({
+ absWorkingDir:import.meta.dirname,entryPoints:['src/diorama/main.js'],
+ metafile:true,
+ define:{__CITY_WEATHER__:JSON.stringify(weather)},
+ bundle:true,minify:true,write:false,target:'es2020',legalComments:'none',charset:'utf8'
+})
+const simulation=compiled.outputFiles[0].text
+const tokens={simulation,css:min('diorama/first.css'),rest:min('rest.css'),citycss:min('diorama/city.css'),ui:min('ui.js'),preview:'data:image/webp;base64,'+read('src/diorama/preview.webp').toString('base64'),icon:encodeURIComponent(source('src/favicon.svg')),prompt:prompt.replaceAll('&','&amp;').replaceAll('<','&lt;'),photo:'data:image/webp;base64,'+read('src/room-preview.webp').toString('base64')}
+tokens.citycss+=min('diorama/ranking.css')
+tokens.citycss+=min('diorama/factory.css')
+tokens.citycss+=min('diorama/visits.css')
+tokens.citycss+=min('diorama/assembly.css')
+// Tint the shared 14 KB preview only for the selected build.
+if(weather==='night')tokens.css+='#town{background:linear-gradient(#222a56,#576c9d 64%,#182440);color:#fff5d3}#preview{filter:brightness(.52) hue-rotate(21deg)}'
+if(weather==='rain')tokens.css+='#town{background:linear-gradient(#92b4c9,#d9d5c5 64%,#829aa9)}#preview{filter:saturate(.65)}'
 tokens.projects=(await Promise.all(entries.map(async({row,url,preview})=>{
  const text='<div><div class="tag">'+escape(row.author)+'</div><h3>'+escape(row.title)+'</h3><p>'+escape(row.gesture)+'</p><div class="size"><b>'+row.bytes.toLocaleString('ru-RU')+'</b> / 434 000 байт</div><meter value="'+row.bytes+'" min="0" max="434000"></meter><a class="btn dark" href="'+url+'" target="_blank" rel="noopener noreferrer">Открыть сцену <svg><use href="#arrow"/></svg></a></div>'
  const art=preview?'<a class="photo" target="_blank" href="'+url+'" rel="noopener noreferrer"><img loading="lazy" alt="'+escape(row.title)+'" src="'+await img(preview,650,72)+'"><span aria-hidden="true">▶</span></a>':''
  return '<article class="show">'+art+text+'</article>'
 }))).join('')
-let html=source('src/index.html').replace(/>\s+</g,'><').replace(/\[\[(\w+)\]\]/g,(_,key)=>tokens[key]??'')
-const buf=br(Buffer.from(html))
+// Gallery approval and a published placing are independent decisions.
+const placed=entries.filter(({row})=>Number.isSafeInteger(row.rank)&&row.rank>0)
+ .sort((a,b)=>a.row.rank-b.row.rank)
+tokens.rankNote=placed.length?'Сезон 01':'Итогов пока нет'
+tokens.standings=placed.length?placed.map(({row,url})=>
+ '<li data-rank="'+row.rank+'"><a href="'+url+'" target="_blank" rel="noopener noreferrer" title="'+escape(row.title)+'"><b>'+row.rank+'</b><span>'+escape(row.title)+'<small>'+escape(row.author)+'</small></span><em>'+Math.ceil(row.bytes/1000)+' КБ ↗</em></a></li>'
+).join(''):['Первое','Второе','Третье'].map((n,i)=>
+ '<li data-rank="'+(i+1)+'"><div><b>'+('I'.repeat(i+1))+'</b><span>'+n+' место</span><svg aria-hidden="true"><use href="#award"/></svg></div></li>'
+).join('')
+const template=source('src/index.html')
+ .replace(/<body\b([^>]*)>/,(_,attrs)=>'<body'+attrs.replace(/\sdata-mood=(?:"[^"]*"|'[^']*'|\S+)/,'')+' data-mood="'+weather+'">')
+ .replace('[[intro]]',source('src/diorama/intro.html')).replace('[[controls]]',source('src/diorama/controls.html')).replace(/>\s+</g,'><')
+// Include the weight display itself in the measured page.
+let html,buf,report
+for(let pass=0;pass<6;pass++){
+ html=template.replace(/\[\[(\w+)\]\]/g,(_,key)=>tokens[key]??'')
+ buf=br(Buffer.from(html))
+ report=measure(html,simulation,compiled.metafile,tokens.photo,tokens.preview,buf)
+ const parts=report.kb.join(','),mass=Math.round(report.total/1000),poster=Math.round(report.photoBytes/1000)
+ if(tokens.parts===parts&&tokens.mass===mass&&tokens.poster===poster)break
+ if(pass===5)throw Error('Unstable city budget')
+ Object.assign(tokens,{parts,mass,poster})
+}
+console.log('Estimated KB',report.kb,'of which room preview',tokens.poster)
 const pre=un(buf.subarray(0,14000),{finishFlush:constants.BROTLI_OPERATION_FLUSH}).toString('utf8')
-console.log('HTML',Buffer.byteLength(html),'Brotli',buf.length,'first14k: hero',pre.includes('end-hero'),'remaining',434000-buf.length)
+console.log('CITY_WEATHER',weather,'HTML',Buffer.byteLength(html),'Brotli',buf.length,'first14k: hero',pre.includes('end-hero'),'remaining',434000-buf.length)
 if(buf.length>434000||!pre.includes('end-hero'))throw new Error('budget failed')
-mkdirSync('dist',{recursive:true})
-save('dist/index.html',html)
-copyFileSync('room.html','dist/room.html')
-copyFileSync('src/favicon.svg','dist/favicon.svg')
+mkdirSync(out,{recursive:true})
+save(out+'/budget.json',JSON.stringify(report,null,2)+'\n')
+save(out+'/index.html',html)
+copyFileSync('room.html',out+'/room.html')
+copyFileSync('src/favicon.svg',out+'/favicon.svg')
 

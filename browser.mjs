@@ -126,15 +126,14 @@ async function run(name, width, height, mobile) {
       return doc.URL !== 'about:blank' && doc.readyState === 'complete'
     }, null, { timeout: 30000 })
     const content = page.frameLocator('iframe')
-    await content.locator('.stop:nth-child(5)').waitFor({ state: 'attached', timeout: 30000 })
+    await content.locator('#town[data-ready=true]').waitFor({ state: 'visible', timeout: 30000 })
     await sleep(550)
     check.full = await capture('full')
     // Exercise the real control once the response is complete.
     const action = mobile ? 'tap' : 'click'
-    await content.locator('.stop:nth-child(5)')[action]({ timeout: 7000 })
-    const total = await content.locator('#trip').innerText()
-    check.interaction = { action, total }
-    if (!total.includes('434')) check.errors.push('The bus control did not change the total')
+    await content.locator('.tools .daylight')[action]({ timeout: 12000 })
+    await content.locator('body[data-mood=night]:not([data-twilight])').waitFor({ timeout: 18000 })
+    check.interaction = { action, night: true }
     if (br.length > prefix && check.first.readyState !== 'loading') check.errors.push('Response completed before release')
     if (!check.first.nonBlank || check.first.url !== '/') check.errors.push('First frame is blank or has not loaded')
     if (!check.full.nonBlank || check.full.overflowX) check.errors.push('Blank or overflowing page')

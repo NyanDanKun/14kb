@@ -13,31 +13,9 @@
 <symbol id="copy" viewBox="0 0 18 18"><path fill-rule="evenodd" d="M1 1h12v3h-2V3H3v8h1v2H1zm5 5h11v11H6zm2 2v7h7V8z"/></symbol>
 <symbol id="close" viewBox="0 0 16 16"><path d="M2 2h2v2h2v2h4V4h2V2h2v2h-2v2h-2v4h2v2h2v2h-2v-2h-2v-2H6v2H4v2H2v-2h2v-2h2V6H4V4H2z"/></symbol>
 </defs></svg>
-<header><div class="wrap bar">
- <a href="#top" class="brand" aria-label="14KB, в начало"><img src="data:image/svg+xml,[[icon]]" alt="">[[logo]]</a>
- <nav id="nav" aria-label="Разделы">
-  <a href="#rules">Правила</a><a href="#gallery">Работы</a><button data-dialog="ai">Промт для ИИ</button><button data-dialog="weight">Проверить вес</button>
- </nav>
- <button class="btn dark enter" data-dialog="apply">Подать работу <svg><use href="#arrow"/></svg></button>
- <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 20 20"><path d="M1 3h18v2H1zm0 6h18v2H1zm0 6h18v2H1z"/></svg></button>
-</div></header>
-<main>
-<section class="hero">
- <canvas id="land" aria-hidden="true"></canvas>
- <div class="wrap poster">
-  <div class="caption">
-   <div class="edition"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M1 1h2v18H1zm2 0h16v12H3z"/><path fill="#fffcef" d="M7 1h4v4H7zm8 0h4v4h-4zM3 5h4v4H3zm8 0h4v4h-4zm-4 4h4v4H7zm8 0h4v4h-4z"/></svg>Веб-конкурс <i></i> Сезон 01</div>
-   <h1><span style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Лига пяти автобусов</span>[[title]]</h1>
-   <p>Создай интерактивную веб‑сцену, которая удивит одним действием и&nbsp;уместится в&nbsp;<b>434&nbsp;КБ.</b></p>
-   <div class="actions"><button class="btn yellow" data-dialog="ai"><svg viewBox="0 0 18 18"><path d="M7 0h2v4h2v2h2v1h3v2h-3v1h-2v2H9v4H7v-4H5v-2H3V9H0V7h3V6h2V4h2zM14 12h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg>Взять промт</button>
-   <a class="btn white" href="#rules">Как участвовать<svg style="transform:rotate(90deg)"><use href="#right"/></svg></a></div>
-  </div>
-  <button class="vehicle" id="vehicle" aria-label="Посигналить на автобусе" title="Бип-бип!"><canvas id="bus" width="176" height="86"></canvas><span class="beep">Бип-бип!</span></button>
- </div>
-</section>
-<script>[[art]]</script>
-<!--end-hero-->
-<style>[[rest]]</style>
+[[intro]]
+<style>[[rest]][[citycss]]</style>
+[[controls]]
 <section class="wrap highway" id="rules">
  <div class="intro"><h2>Почему пять автобусов?</h2><p>Представь, что браузер получает данные порциями. Первый автобус везёт 14&nbsp;КБ. В&nbsp;каждый следующий помещается вдвое больше.</p></div>
  <div class="stops" aria-label="Вместимость автобусов в килобайтах"></div>
@@ -52,17 +30,45 @@
  <li><h3>Первый кадр за 14 КБ</h3>Покажи часть замысла, пока остальная сцена загружается. Одного индикатора недостаточно.</li>
  <li><h3>До 434 КБ после сжатия</h3>Считаем 434 000 байт после Brotli 11. В них уже входят первые 14 000. <button class="link" data-dialog="weight">Проверить вес</button></li>
  </ol></div></section>
-<section class="wrap gallery" id="gallery">
- <h2>Работы лиги</h2>[[projects]]<article class="show">
+</dialog>
+<dialog class="inside" id="exhibition" aria-label="Работы лиги"><section class="wrap gallery" id="gallery">
+ <h2>Работы лиги</h2>
+ <div class="belt" role="group" aria-label="Конвейер фабрики">
+  <button id="beltLeft" aria-label="Предыдущая работа"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+  <button class="sample">Шторы</button><button class="sample">Город</button>
+  <output aria-live="polite"></output>
+  <button id="beltRight" aria-label="Следующая работа"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+ </div>
+ <article class="show">
  <a class="photo" href="./room.html" target="_blank" rel="noopener"><img src="[[photo]]" loading="lazy" width="850" height="478" alt="Открыть демо с портьерами и солнечным светом в гостиной"><span aria-hidden="true">▶</span></a>
  <div><div class="tag">Демо организатора</div><h3>Как шторы меняют свет</h3>
  <p>Потяни за край шторы и посмотри, как меняется свет на диване. Нажми на крепление, чтобы рассмотреть механизм вблизи.</p>
  <div class="size"><b>414 701</b> / 434 000 байт</div><meter value="414701" min="0" max="434000">95,6%</meter>
- <a class="btn dark" href="./room.html" target="_blank" rel="noopener">Открыть сцену <svg><use href="#arrow"/></svg></a></div></article>
- <div class="outro"><p>Есть свой проект? После проверки добавим отобранные работы в галерею.</p><button class="link" data-dialog="apply">Отправить на проверку&nbsp; ↗</button></div>
-</section>
-</main>
-<footer><div class="wrap foot"><a href="#top" class="brand" aria-label="14KB, в начало">[[logo]]</a><span>Лига пяти автобусов · 2026</span><a href="#top">Наверх ↑</a></div></footer>
+ <div class="sources"><a class="btn dark" href="./room.html" target="_blank" rel="noopener">Открыть сцену <svg><use href="#arrow"/></svg></a>
+ <a class="link" href="https://github.com/NyanDanKun/curtain-room#readme" target="_blank" rel="noopener">Скачать на GitHub ↗</a></div></div></article>
+ <article class="show">
+ <div><div class="tag">Демо организатора</div><h3>Город в 200 КБ</h3>
+ <p>Собери город из 200 ячеек. Посмотри, сколько места занимают кварталы, автобусы, игры и ночное освещение.</p>
+ <div class="size">≈ <b>[[mass]] КБ</b> / 200 КБ · Brotli</div><meter value="[[mass]]" min="0" max="200"></meter>
+ <div class="sources"><a class="btn dark" href="#200" data-assembly>Собрать город <svg><use href="#right"/></svg></a>
+ <a class="link" href="./index.html" target="_blank" rel="noopener">Открыть город ↗</a>
+ <a class="link" href="https://github.com/NyanDanKun/14kb#readme" target="_blank" rel="noopener">Скачать на GitHub ↗</a></div></div></article>
+ [[projects]]<article class="show invitation">
+  <div><div class="tag">Приём работ</div><h3>Здесь может быть твоя сцена</h3>
+  <p>Создай интерактивный проект и уложись в 434 КБ. Пришли ссылку на демо и исходный файл. После проверки мы добавим отобранные работы на конвейер.</p>
+  <button class="btn dark" data-dialog="apply">Подать работу <svg><use href="#arrow"/></svg></button></div>
+ </article>
+ </section>
+</dialog>
+<dialog class="inside" id="rating" aria-labelledby="rankTitle">
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="award" viewBox="0 0 28 28"><g stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round">
+  <path d="M7 3H21Q21 17 14 17T7 3ZM7 5H2Q2 12 9 13M21 5H26Q26 12 19 13M14 17V22M9 25V22H19V25Z"/>
+ </g></symbol></svg>
+ <div class="penthouse"><h2 id="rankTitle">Рейтинг проектов</h2><small>[[rankNote]]</small></div>
+ <ol class="tenants" aria-label="Места участников" tabindex="0">[[standings]]</ol>
+ <div class="cab" aria-hidden="true"></div>
+ <div class="entry"><button class="btn yellow" data-dialog="apply">Подать работу <svg><use href="#arrow"/></svg></button></div>
+</dialog>
 <dialog id="ai" aria-labelledby="at"><h2 id="at">Промт для ИИ</h2><p>Скопируй текст в новый чат и добавь свою идею. ИИ предложит три варианта, поможет собрать сцену и посчитать её вес.</p>
 <textarea id="prompt" aria-label="Текст промта" readonly spellcheck="false">[[prompt]]</textarea>
 <div class="actions"><button class="btn yellow" id="copyBtn"><svg><use href="#copy"/></svg>Скопировать промт</button><button class="link" id="download">Скачать .txt</button></div>
@@ -76,6 +82,7 @@
 <details><summary>Как проверить первый кадр?</summary><p>Это отдельная проверка. Попроси ИИ остановить передачу после 14 000 байт того же потока Brotli и сделать снимок в браузере до продолжения. Инструкция включена в промт.</p><button class="link" data-dialog="ai">Открыть промт</button></details>
 </dialog>
 <dialog id="apply" aria-labelledby="apt"><h2 id="apt">Подать работу</h2>
+<button id="postOffice" class="btn yellow" hidden>Войти на почту <svg><use href="#right"/></svg></button>
 <form><p>Размести сцену на GitHub Pages. Пришли две ссылки, чтобы мы могли проверить именно эту версию.</p>
 <label>Название<input name="title" maxlength="100" required placeholder="Свет в окне"></label>
 <label>Псевдоним автора<input name="author" required maxlength="80" placeholder="Твой ник"></label>
@@ -88,5 +95,5 @@
 <div class="msg" role="status"></div>
 </dialog>
 <template id="xbtn"><button class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></template>
-<script>[[ui]]</script></body></html>
+<script>[[ui]]</script><script>[[simulation]]</script></body></html>
 

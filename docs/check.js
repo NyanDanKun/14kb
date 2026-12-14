@@ -1,4 +1,4 @@
-// Scope: verify a prepared Brotli stream against a pinned, public GitHub commit.
+// Verify a prepared Brotli stream against two pinned hashes and the GitHub source.
 const $ = s => document.querySelector(s)
 const fmt = n => n.toLocaleString('ru-RU')
 const hash = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),
@@ -62,19 +62,21 @@ async function check(){
   const {signal}=controller
   const room=location.hash!=='#league'
   const repo=room?'curtain-room':'14kb'
+  $('#assembly').hidden=room
   const base='https://github.com/NyanDanKun/'+repo
   for (const link of document.querySelectorAll('nav a')){
     if(link.hash===(room?'#room':'#league')) link.setAttribute('aria-current','page')
     else link.removeAttribute('aria-current')
   }
-  $('h1').textContent=room?'Комната со шторами':'Главная страница 14KB'
+  $('h1').textContent=room?'Комната со шторами':'Город 14KB'
   document.title=$('h1').textContent+' · Проверка веса'
   $('#repo').href=base
   if(download) URL.revokeObjectURL(download)
+  $('#htmlFile').hidden=true
   const demo=$('#demo')
   demo.removeAttribute('download')
-  demo.href=room?'https://nyandankun.github.io/curtain-room/':base+'/blob/main/index.html'
-  demo.textContent=room?'Открыть сцену ↗':'Открыть HTML ↗'
+  demo.href=room?'https://14kb.ru/room.html':'https://14kb.ru/'
+  demo.textContent='Открыть сцену ↗'
   $('#packed').href=repo+'.br.bin'
   for(const key of ['total','original','remaining','sha','commit']) $('#'+key).textContent='…'
   $('.meter').replaceChildren()
@@ -89,9 +91,9 @@ async function check(){
     if(signal.aborted)return
     const {sha256,compressed,commit}=files[repo]
     $('#raw').href='https://raw.githubusercontent.com/NyanDanKun/'+repo+'/'+commit+'/index.html'
-    $('#commit').href=base+'/commit/'+commit
+    $('#commit').href=base+'/blob/'+commit+'/index.html'
     $('#commit').textContent=commit.slice(0,7)
-    $('#zip').href=base+'/archive/'+commit+'.zip'
+    $('#zip').href=base+'/archive/'+(commit==='main'?'refs/heads/main':commit)+'.zip'
     if(await hash(packed)!==compressed)throw Error('Compressed hash mismatch')
     await decoder.default()
     const html=decoder.decompress(packed)
@@ -100,11 +102,8 @@ async function check(){
     $('#sha').textContent=sha256
     measure(html,packed)
     preview(decoder,packed,html)
-    if(!room){
-      demo.href=download=URL.createObjectURL(new Blob([html],{type:'text/html'}))
-      demo.download='index.html'
-      demo.textContent='Скачать HTML ↓'
-    }
+    $('#htmlFile').href=download=URL.createObjectURL(new Blob([html],{type:'text/html'}))
+    $('#htmlFile').hidden=false
     status('Сверяем каждый байт с GitHub…')
     const timer=setTimeout(()=>controller.abort('timeout'),12000)
     try{

@@ -4,9 +4,7 @@
  const show=(which,txt='',error=false)=>{
    let e=$('#'+which+' .msg');e.textContent=txt;e.classList.toggle('err',error)
  }
- let timer
  $('#vehicle').onclick=()=>{
-   let b=$('#vehicle');clearTimeout(timer);b.classList.add('honk');timer=setTimeout(()=>b.classList.remove('honk'),1100)
    try{
     const ac=new AudioContext()
     for(let t of [.01,.17]){
@@ -48,6 +46,7 @@
    $('dialog[open]')?.close()
    let d=$('#'+btn.dataset.dialog);d.showModal();d.scrollTop=0
  }
+ $('#ai').addEventListener('close',()=>show('ai'))
  $('#copyBtn').onclick=async()=>{
    let area=$('#prompt')
    try{await navigator.clipboard.writeText(area.value)}

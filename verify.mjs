@@ -9,14 +9,17 @@ import { strict as assert } from 'node:assert'
 const html = readFileSync(resolve(import.meta.dirname, 'index.html'))
 const sha = createHash('sha256').update(html).digest('hex')
 const compressed = brotliCompressSync(html, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } })
-const prefix = 14000, limit = 434000
+const prefix = 14000, limit = 200000
 console.log('Node', process.version, 'Brotli', process.versions.brotli)
 console.log('HTML', html.length, 'B / Brotli 11', compressed.length, 'B / remaining', limit - compressed.length, 'B')
 console.log('SHA-256', sha)
-assert.equal(sha, '863541b80e915130f8483e1729f90669f61c14b1250a2236d2b1ed9c043d9120', 'index.html differs from the reference release')
+assert.equal(sha, '73b204498bba9da453461ebb7b21d5d4ef3250dcd6f476f5e7006c2e070297c7', 'index.html differs from the reference release')
 assert.ok(brotliDecompressSync(compressed).equals(html), 'Lossy round trip')
 assert.ok(compressed.length <= limit, 'Budget exceeded')
-assert.equal(compressed.length, 54688, 'Unexpected size. Compare using Node 24.15.0 and Brotli 1.2.0.')
+const first = brotliDecompressSync(compressed.subarray(0, prefix), { finishFlush: constants.BROTLI_OPERATION_FLUSH })
+assert.ok(first.includes('end-hero') && first.equals(html.subarray(0, first.length)), 'Incomplete first frame')
+console.log('First frame markup present in the first', prefix, 'bytes.')
+assert.equal(compressed.length, 194131, 'Unexpected size. Compare using Node 24.15.0 and Brotli 1.2.0.')
 if (process.argv.includes('--build')) {
   const rebuilt = readFileSync(resolve(import.meta.dirname, 'dist/index.html'))
   assert.ok(rebuilt.equals(html), 'Build differs from the reference index.html')

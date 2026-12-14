@@ -1,0 +1,50 @@
+#visit,#usePlace,#outside,#altimeter{display:flex;align-items:center;gap:10px;padding:12px 18px;background:var(--sun);color:var(--ink);border-radius:28px;font-size:15px;font-weight:700;box-shadow:0 4px 18px #10233833;white-space:nowrap}
+#visit{position:fixed;z-index:7;top:4%;left:calc(4% + 143px);min-height:46px}
+#visit svg{stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#visit:hover,#usePlace:hover,#outside:hover{background:#ffdd79;color:var(--ink)}
+#outside{position:absolute;left:var(--edge);top:calc(var(--edge) + 55px);background:#16314ceb;color:white}
+#usePlace kbd,#outside kbd{font:600 12px Arial;border:1px solid currentColor;border-radius:5px;opacity:.75;padding:3px 5px}
+#altimeter{position:absolute;top:var(--edge);left:50%;transform:translateX(-50%);background:#132e48f5;color:#ffe09f;font-size:20px;font-variant-numeric:tabular-nums}
+body:not(.aiming) #outside,body:not([data-visit=gallery])[data-visit] #restart,[data-visit] :is(#hunt,#prize,#tracker,#cache,#caught){display:none}
+[data-visit] #guide{gap:7px}
+[data-visit] #restart{top:calc(var(--edge) + 109px)}
+[data-visit] #hint{backdrop-filter:blur(5px)}
+body[data-visit]:not(.crossingDoor) :is(#world,#noticePage){animation:arrive .32s ease-out}
+@keyframes arrive{from{opacity:.32;filter:brightness(.48)}to{opacity:1;filter:none}}
+#noticePage{position:absolute;inset:0 auto auto 0;transform-origin:0 0;width:640px;height:396px;background:#fff7dd;color:#17344a;padding:29px 37px;overflow:hidden;pointer-events:none;backface-visibility:hidden}
+#noticePage small,#departures>small:first-of-type{font-weight:750;letter-spacing:.13em;color:#116562}
+#noticePage h2{font-size:41px;margin:9px 0 14px}
+#noticePage p{line-height:1.37;font-size:21px;height:173px;overflow:auto;white-space:pre-wrap;scrollbar-width:thin;scrollbar-color:#116562 #f7eaca;overscroll-behavior:contain;padding-right:9px}
+@media(pointer:fine){body:not(.aiming) #noticePage p{user-select:text;pointer-events:auto}}
+#noticePage div{display:flex;gap:15px;position:absolute;bottom:26px;left:36px}
+#noticePage button{background:#116562;color:white;display:flex;align-items:center;gap:12px;font-size:19px;font-weight:650;padding:13px 24px;border-radius:29px;pointer-events:auto}
+#noticePage #wallCopy{background:var(--sun);color:var(--ink)}
+#noticePage button:hover{filter:brightness(1.12)}
+#boardTrip{margin-bottom:12px}
+[data-visit] #map span{bottom:auto;top:-8px}
+#departures{width:min(550px,94vw);border:none;border-radius:25px;box-shadow:0 12px 60px #0e2c4b48}
+#departures section{display:flex;gap:5px}
+#departures section button{font-size:14px;font-weight:750;background:#e9e6d9;color:var(--ink);flex:1;padding:12px 0;border-radius:11px}
+#departures section button[aria-pressed=true]{background:var(--sun)}
+.ticket{margin:16px 0 21px;background:#17364b;color:white;display:flex;align-items:center;justify-content:space-between;padding:20px;border-radius:14px}
+.ticket div{display:grid;gap:5px}
+.ticket strong{font-size:15px}.ticket b{font-size:36px;color:#ffce66;letter-spacing:-.04em}.ticket span{font-size:13px}
+#lineMap{width:40%;background:#fff5d7;border-radius:9px}
+#departures h3{font-size:22px}
+[data-visit] #exhibition{inset:0;margin:auto;width:min(550px,94vw);max-height:90dvh;border-radius:24px}
+[data-visit] #exhibition::backdrop{background:#0b233c88}
+@media(pointer:coarse){#usePlace kbd,#outside kbd{display:none}}
+@media(max-width:780px){
+ #visit{left:auto;right:4%;font-size:13px;min-height:40px;gap:6px;padding:9px 12px}
+ #outside{font-size:12px;top:calc(var(--edge) + 45px)}
+ #usePlace{font-size:14px;padding:11px 16px}
+ #altimeter{top:calc(var(--edge) + 55px);font-size:16px}
+ [data-visit] #quarter span{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ [data-visit] #restart{top:calc(var(--edge) + 46px)}
+ [data-visit].aiming #restart{top:calc(var(--edge) + 88px)}
+ [data-visit] #hint{white-space:normal;min-width:230px;max-width:80vw}
+ #departures section button{font-size:12px}
+ .ticket{padding:16px 12px}.ticket b{font-size:30px}.ticket strong{font-size:13px}#lineMap{width:34%}
+}
+@media(max-width:380px){#back{font-size:13px;padding:11px 14px}#visit svg{display:none}}
+@media(prefers-reduced-motion:reduce){body[data-visit] #world,body[data-visit] #noticePage{animation:none}}

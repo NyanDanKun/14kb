@@ -6,8 +6,8 @@ import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 
 const versions = [
-  ['curtain-room', 'f5603bfab1ba3b3eee141613a135b94641cc6992', process.argv[2]],
-  ['14kb', '940bf65d2176efee208f18502a76f70e58ff9a5b', import.meta.dirname]
+  ['curtain-room', 'main', process.argv[2]],
+  ['14kb', 'main', import.meta.dirname]
 ]
 const hash = b => createHash('sha256').update(b).digest('hex')
 const samples = {}

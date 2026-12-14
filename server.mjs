@@ -251,7 +251,7 @@ export function createLeagueServer({
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const host = '127.0.0.1'
-  const port = Number(process.env.PORT ?? '14142')
+  const port = Number(process.env.PORT ?? '14200')
   const server = createLeagueServer()
   server.listen(port, host, () => console.log('Local 14KB preview on http://' + host + ':' + server.address().port))
 }

@@ -1,0 +1,127 @@
+{
+  "kb": [
+    73,
+    28,
+    37,
+    8,
+    31,
+    17
+  ],
+  "total": 194131,
+  "photoBytes": 37413,
+  "sections": {
+    "html": 24685,
+    "simulation": 124041,
+    "photo": 37565,
+    "preview": 8627
+  },
+  "report": [
+    {
+      "name": "Страница и превью",
+      "kb": 73,
+      "estimatedBytes": 73128,
+      "minifiedJsBytes": 6325,
+      "files": {
+        "assembly.js": 6325
+      }
+    },
+    {
+      "name": "Рельеф, вода и улицы",
+      "kb": 28,
+      "estimatedBytes": 27968,
+      "minifiedJsBytes": 69725,
+      "files": {
+        "quay.js": 3833,
+        "river.js": 5053,
+        "shore.js": 556,
+        "fountain.js": 3344,
+        "canopy.js": 1397,
+        "square.js": 3450,
+        "headwaters.js": 3830,
+        "foothills.js": 2924,
+        "metro.js": 11215,
+        "hillside.js": 6149,
+        "ridge.js": 8309,
+        "pavement.js": 3594,
+        "streets.js": 6620,
+        "protocols.js": 2763,
+        "district.js": 6688
+      }
+    },
+    {
+      "name": "Здания",
+      "kb": 37,
+      "estimatedBytes": 36690,
+      "minifiedJsBytes": 91468,
+      "files": {
+        "gallery.js": 12861,
+        "ranking.js": 3397,
+        "facade.js": 4204,
+        "suburb.js": 7200,
+        "hall.js": 3866,
+        "banks.js": 1696,
+        "uptown.js": 5307,
+        "outskirts.js": 3871,
+        "plant.js": 4697,
+        "downtown.js": 4859,
+        "oldtown.js": 8883,
+        "station.js": 8596,
+        "post.js": 4624,
+        "civic.js": 4855,
+        "lookout.js": 2059,
+        "dispatch.js": 4752,
+        "mill.js": 5741
+      }
+    },
+    {
+      "name": "Транспорт",
+      "kb": 8,
+      "estimatedBytes": 8313,
+      "minifiedJsBytes": 20724,
+      "files": {
+        "network.js": 2824,
+        "traffic.js": 5446,
+        "ride.js": 3854,
+        "fleet.js": 2324,
+        "bus.js": 2227,
+        "scooters.js": 2190,
+        "signals.js": 1859
+      }
+    },
+    {
+      "name": "Прогулка и игры",
+      "kb": 31,
+      "estimatedBytes": 31331,
+      "minifiedJsBytes": 78109,
+      "files": {
+        "look.js": 1407,
+        "arcade-model.js": 3698,
+        "doors.js": 1419,
+        "cookie-model.js": 3563,
+        "basketball.js": 4392,
+        "walker.js": 3645,
+        "chase.js": 3312,
+        "swarm.js": 3588,
+        "crumbs.js": 4879,
+        "game-hud.js": 3844,
+        "hunt.js": 6390,
+        "visits.js": 8097,
+        "walk.js": 12533,
+        "main.js": 17342
+      }
+    },
+    {
+      "name": "Графика и свет",
+      "kb": 17,
+      "estimatedBytes": 16701,
+      "minifiedJsBytes": 41637,
+      "files": {
+        "model.js": 4708,
+        "render.js": 26035,
+        "sky.js": 7433,
+        "weather.js": 1790,
+        "lighting.js": 1671
+      }
+    }
+  ]
+}
