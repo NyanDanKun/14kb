@@ -2,16 +2,17 @@ import {brotliCompressSync,constants} from 'node:zlib'
 import {basename} from 'node:path'
 
 // A module belongs to its main function, even when it also draws a few
-// objects from another group. The order matches the six stages of assembly.
+// objects from another group. The order matches the walkthrough.
 const groups=[
-  ['Страница и превью','assembly'],
+  ['Обложка города',''],
+  ['Сайт и галерея','assembly'],
   ['Рельеф, вода и улицы','canopy district foothills fountain headwaters hillside metro pavement protocols quay ridge river shore square streets'],
   ['Здания','banks civic dispatch downtown facade gallery hall lookout mill oldtown outskirts plant post ranking station suburb uptown'],
   ['Транспорт','bus fleet network ride scooters signals traffic'],
   ['Прогулка и игры','arcade-model basketball chase cookie-model crumbs doors game-hud hunt look main swarm visits walk walker'],
   ['Графика и свет','lighting model render sky weather']
 ]
-const groupOf=new Map(groups.flatMap(([,files],i)=>files.split(' ').map(name=>[name,i])))
+const groupOf=new Map(groups.flatMap(([,files],i)=>files.split(' ').filter(Boolean).map(name=>[name,i])))
 const br=text=>brotliCompressSync(text,{params:{[constants.BROTLI_PARAM_QUALITY]:11}}).length
 // While the displayed count settles, only the outer page usually changes.
 const cache=new Map()
@@ -49,7 +50,8 @@ export function measure(html,simulation,meta,photo,preview,compressed){
   const scale=total/sum(Object.values(sections))
   const jsScale=sections.simulation/sum(js)
   const weights=js.map(bytes=>bytes*jsScale)
-  weights[0]+=sections.html+sections.photo+sections.preview
+  weights[0]=sections.preview
+  weights[1]+=sections.html+sections.photo
   const estimate=weights.map(bytes=>bytes*scale)
 
   // Largest remainders: floor each estimate in decimal KB, award remaining

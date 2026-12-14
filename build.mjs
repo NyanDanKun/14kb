@@ -56,14 +56,22 @@ const template=source('src/index.html')
  .replace('[[intro]]',source('src/diorama/intro.html')).replace('[[controls]]',source('src/diorama/controls.html')).replace(/>\s+</g,'><')
 // Include the weight display itself in the measured page.
 let html,buf,report
-for(let pass=0;pass<6;pass++){
+const tried=new Set()
+let separator=','
+for(let pass=0;pass<15;pass++){
  html=template.replace(/\[\[(\w+)\]\]/g,(_,key)=>tokens[key]??'')
  buf=br(Buffer.from(html))
  report=measure(html,simulation,compiled.metafile,tokens.photo,tokens.preview,buf)
- const parts=report.kb.join(','),mass=Math.round(report.total/1000),poster=Math.round(report.photoBytes/1000)
+ const mass=Math.round(report.total/1000),poster=Math.round(report.photoBytes/1000)
+ const parts=report.kb.join(separator)
  if(tokens.parts===parts&&tokens.mass===mass&&tokens.poster===poster)break
- if(pass===5)throw Error('Unstable city budget')
- Object.assign(tokens,{parts,mass,poster})
+ // At a half-KB boundary the digits themselves can flip the rounded size
+ // back and forth. Retry with an equivalent CSV layout, then remeasure.
+ const key=parts+':'+poster
+ if(tried.has(key))separator+= ' '
+ tried.add(key)
+ if(pass===14)throw Error('Unstable city budget')
+ Object.assign(tokens,{parts:report.kb.join(separator),mass,poster})
 }
 console.log('Estimated KB',report.kb,'of which room preview',tokens.poster)
 const pre=un(buf.subarray(0,14000),{finishFlush:constants.BROTLI_OPERATION_FLUSH}).toString('utf8')

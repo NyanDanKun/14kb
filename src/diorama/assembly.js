@@ -12,13 +12,15 @@ export function assembly(reduced,state,restore){
  const panel=$('#assembly'),grid=$('#cells'),list=$('#parts'),run=$('#run')
  const weights=panel.dataset.parts.split(',').map(Number)
  const steps=[
-   ['#ffcc50','Страница и превью','В первых 14 КБ уже видна панорама. В эту группу входят ещё меню, стили и обложка комнаты. Одна картинка весит примерно столько же, сколько код зданий.'],
+   ['#ffcc50','Обложка города','Пока загружается 3D-сцена, видна миниатюра города. Вместе с заголовком и первыми стилями она помещается в первые 14 КБ.'],
+   ['#f4acc4','Сайт и галерея','Здесь меню, стили, этот разбор и обложка комнаты. Одна эта картинка весит примерно столько же, сколько код зданий.'],
    ['#4ed7c5','Рельеф и улицы','Реку задаёт кривая. По ней браузер строит берега, а деревья собирает из нескольких простых фигур.'],
    ['#ff9373','Здания','Одна функция рисует целую улицу. Меняем высоту, цвет фасада и число окон, чтобы дома отличались.'],
    ['#83baff','Транспорт','Пять автобусов собраны по одной схеме. Код задаёт маршруты и повороты колёс. Кадры поездки рисует браузер.'],
    ['#e69bff','Прогулка и игры','Прогулка, самокаты, баскетбол и погоня за куки работают в том же городе. Все печеньки используют общую модель.'],
    ['#b1dc6d','Графика и свет','Один параметр меняет небо, окна, воду и фонари. Для ночи вторая копия города не нужна.']
  ]
+ const count=steps.length,last=count-1
  let frame,previous,elapsed=0,index=0,playing=false,sun=-1,drawn=-1,manual=false
  const cells=[],groups=[]
  const active=()=>panel.open
@@ -31,10 +33,16 @@ export function assembly(reduced,state,restore){
    }
  }
  function setup(){
-   const cover=$('#exhibition .photo img').cloneNode()
-   cover.loading='eager'
-   cover.alt='Гостиная со шторами'
-   panel.querySelector('figure').prepend(cover)
+   // Reuse the two existing data URLs. No new poster or scene is loaded.
+   for(const [selector,target,alt] of [
+     ['#preview','.cityCover div','Панорама города'],
+     ['#exhibition .photo img','.roomCover','Гостиная со шторами']
+   ]){
+     const cover=document.createElement('img')
+     cover.src=$(selector).src
+     cover.alt=alt
+     panel.querySelector(target).prepend(cover)
+   }
    steps.forEach(([color,name],i)=>{
      add(i,weights[i])
      const b=document.createElement('button')
@@ -55,11 +63,12 @@ export function assembly(reduced,state,restore){
    for(const el of cells)for(const a of el.getAnimations())a.cancel()
    if(reduced)return
    const box=grid.getBoundingClientRect(),{W,H}=state()
-   const small=W<760&&H>W,tx=W*(small?.5:.63),ty=H*(small?.52:i?.45:.39)
+   const small=W<760&&H>W,cover=i<2&&panel.querySelectorAll('figure')[i].getBoundingClientRect()
+   const tx=cover?cover.x+cover.width/2:W*(small?.5:.63),ty=cover?cover.y+cover.height/2:H*(small?.52:.45)
    let n=0
    for(const el of cells)if(+el.dataset.part===i){
      const r=el.getBoundingClientRect()
-     const x=tx-r.x+(i===2?n/weights[i]*2-1:Math.sin(n*17))*W*.23,y=ty-r.y+Math.cos(n*47)*H*.07
+     const x=tx-r.x+(i===3?n/weights[i]*2-1:Math.sin(n*17))*(cover?cover.width*.38:W*.23),y=ty-r.y+Math.cos(n*47)*(cover?cover.height*.29:H*.07)
      const move=(a,b,s)=>'translate('+a+'px,'+b+'px) scale('+s+')'
      el.animate([{transform:'none'},{transform:move(.43*x,.48*y-box.height*.41,1.36),opacity:1,offset:.55},
        {transform:move(x,y,.95),opacity:1,offset:.88},{transform:move(x,y,1.9),opacity:0}],
@@ -68,18 +77,15 @@ export function assembly(reduced,state,restore){
  }
  const duration=4850
  function label(){
-   run.textContent=elapsed===duration&&index===5?'↻  Ещё раз':playing?'Ⅱ  Пауза':'▶  Пуск'
+   run.textContent=elapsed===duration&&index===last?'↻  Ещё раз':playing?'Ⅱ  Пауза':'▶  Пуск'
  }
  function select(i,auto){
    index=i;playing=auto;manual=!auto&&!reduced;previous=0;elapsed=reduced&&!playing?duration:0
    panel.dataset.step=i
-   if(!i){
-     const {W,H,drawSky}=state()
-     drawSky?.(overview(W,H),0,0)
-   }
+   if(i===2)document.body.style.setProperty('--reveal',reduced?'100%':'0%')
    const [color,title,text]=steps[i]
    panel.style.setProperty('--tone',color)
-   panel.querySelector('aside strong').textContent='0'+(i+1)+' / 06  ·  '+title+'  ≈ '+weights[i]+' КБ'
+   panel.querySelector('aside strong').textContent='0'+(i+1)+' / 0'+count+'  ·  '+title+'  ≈ '+weights[i]+' КБ'
    panel.querySelector('aside p').textContent=text
    for(const [j,b] of groups.entries())b.setAttribute('aria-pressed',i===j)
    for(const el of cells)el.style.opacity=+el.dataset.part===i||+el.dataset.part<0?'1':'.42'
@@ -87,14 +93,14 @@ export function assembly(reduced,state,restore){
  }
  function toggle(){
    if(!playing&&elapsed===duration){
-     if(index===5)select(0,true)
+     if(index===last)select(0,true)
      else select(index+1,true)
    }else{
      playing=!playing;manual=false;previous=0;label();redraw()
      for(const dot of cells)for(const a of dot.getAnimations())playing?a.play():a.pause()
    }
  }
- const next=d=>select((index+d+6)%6,false)
+ const next=d=>select((index+d+count)%count,false)
  run.onclick=toggle
  run.previousElementSibling.onclick=()=>next(-1)
  run.nextElementSibling.onclick=()=>next(1)
@@ -113,13 +119,14 @@ export function assembly(reduced,state,restore){
    if(previous&&!document.hidden&&(manual||playing))elapsed=Math.min(duration,elapsed+now-previous)
    previous=now
    if(playing&&elapsed===duration){
-     if(index<5){select(index+1,true);return}
+     if(index<last){select(index+1,true);return}
      playing=false;label()
    }
-   panel.style.setProperty('--progress',((index+elapsed/duration)/6))
-   if(index===1)document.body.style.setProperty('--reveal',(reduced?100:100*clamp((elapsed-300)/1510))+'%')
-   if(index)draw(index,elapsed/1000)
-   if(manual&&elapsed>=(index===5?4000:2500))manual=false
+   panel.style.setProperty('--progress',((index+elapsed/duration)/count))
+   if(index===2)document.body.style.setProperty('--reveal',(reduced?100:100*clamp((elapsed-300)/1510))+'%')
+   // Only the last five stages need WebGL. The two covers have no backdrop.
+   if(index>=2)draw(index-1,elapsed/1000)
+   if(manual&&elapsed>=(index===last?4000:2500))manual=false
    if((playing||manual)&&!document.hidden)redraw()
  }
  function redraw(){if(active()&&!frame)frame=requestAnimationFrame(tick)}

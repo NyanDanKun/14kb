@@ -1,4 +1,4 @@
-import {starts,pedestrian,neighborhood} from './walker.js'
+import {starts,pedestrian,neighborhood,turnMouse} from './walker.js'
 import {unit,width,height,north,groundPoint,eyes,elevation} from './pavement.js'
 import {doors} from './doors.js'
 import {docks} from './scooters.js'
@@ -114,11 +114,11 @@ export function walkMode({state,change,wake,resume,relight}){
    }else if(locked)release()
  })
  document.addEventListener('mousemove',e=>{
-   if(!aiming||!person||blocked()||(!captured()&&!world.contains(e.target)))return
-   if(!e.movementX&&!e.movementY)return
+   // Ignore events between a lock transition and pointerlockchange.
+   // Without lock, only accept moves from the canvas itself.
+   if(!aiming||!person||locked!==captured()||(!locked&&!world.contains(e.target))||blocked())return
+   if(!turnMouse(person,e.movementX,e.movementY))return
    steer=0
-   person.yaw-=e.movementX*.00265
-   person.tilt=clamp(person.tilt+e.movementY*.00265,-1.13,.91)
    person.goal=null;dirty=true;wake()
  })
  function reset(){

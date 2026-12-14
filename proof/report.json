@@ -2,15 +2,15 @@
   "node": "v24.15.0",
   "brotliVersion": "1.2.0",
   "brotliQuality": 11,
-  "htmlBytes": 463879,
-  "brotliBytes": 194131,
-  "gzip6Bytes": 224038,
-  "sha256": "73b204498bba9da453461ebb7b21d5d4ef3250dcd6f476f5e7006c2e070297c7",
-  "brotliSha256": "d35287ecb1215d5538433a10e79852a57ca0a89676901b41999e6383c07992e6",
-  "gzip6Sha256": "fd94a33149b437f8cd14d93a5865965b8381ac4a9d906eeed5921bbf8e2f9e0d",
+  "htmlBytes": 465271,
+  "brotliBytes": 194647,
+  "gzip6Bytes": 224447,
+  "sha256": "4d2658dcd415f6bc4b345f77490c0523fa0b97b1cd6987654892f6f1609d0cf6",
+  "brotliSha256": "c79b6f4231f90d2792f31a7125c8997a06a7116d05c86c3215304256a26c4586",
+  "gzip6Sha256": "37afa86f2b32ed0c6307fb8cfbbc7feb07637a0cbdf3a97f8abed569c6978ee4",
   "roundTrip": true,
   "budget": 434000,
-  "remaining": 239869,
+  "remaining": 239353,
   "bytesAtFirstFrame": 14000,
   "method": "Local HTTP/1.1, same-origin viewport iframe. One Brotli stream held open after 14,000 body bytes unless the whole file fits. Screenshots from Chromium compositor. Touch viewport is emulated. API status stubbed. A nonblank screenshot still needs visual review.",
   "tests": [
@@ -36,7 +36,7 @@
         ],
         "scrollWidth": 1440,
         "overflowX": false,
-        "fcpMs": 44,
+        "fcpMs": 40,
         "encodedBodySize": 0,
         "decodedBodySize": 0,
         "image": "desktop-first.webp",
@@ -47,7 +47,7 @@
         ],
         "nonBlank": true
       },
-      "holdMs": 971,
+      "holdMs": 970,
       "full": {
         "url": "/",
         "readyState": "complete",
@@ -59,13 +59,13 @@
         ],
         "scrollWidth": 1440,
         "overflowX": false,
-        "fcpMs": 44,
-        "encodedBodySize": 194131,
-        "decodedBodySize": 463879,
+        "fcpMs": 40,
+        "encodedBodySize": 194647,
+        "decodedBodySize": 465271,
         "image": "desktop-full.webp",
         "rgbDeviation": [
-          62.69,
-          58.22,
+          62.66,
+          58.21,
           57.81
         ],
         "nonBlank": true
@@ -93,7 +93,7 @@
         ],
         "scrollWidth": 390,
         "overflowX": false,
-        "fcpMs": 40,
+        "fcpMs": 44,
         "encodedBodySize": 0,
         "decodedBodySize": 0,
         "image": "phone-first.webp",
@@ -104,7 +104,7 @@
         ],
         "nonBlank": true
       },
-      "holdMs": 865,
+      "holdMs": 858,
       "full": {
         "url": "/",
         "readyState": "complete",
@@ -116,14 +116,14 @@
         ],
         "scrollWidth": 390,
         "overflowX": false,
-        "fcpMs": 40,
-        "encodedBodySize": 194131,
-        "decodedBodySize": 463879,
+        "fcpMs": 44,
+        "encodedBodySize": 194647,
+        "decodedBodySize": 465271,
         "image": "phone-full.webp",
         "rgbDeviation": [
-          64.61,
+          64.6,
           56.91,
-          58.61
+          58.6
         ],
         "nonBlank": true
       }

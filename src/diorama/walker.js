@@ -5,6 +5,16 @@ import {boulevard} from './network.js'
 import {doors,threshold} from './doors.js'
 
 const {min,max,hypot,abs,cos,sin,ceil}=Math
+// Pointer lock can report a cursor recenter as a single screen-sized
+// displacement. Drop that sample, never clamp it into a smaller turn.
+// Ordinary deltas are applied immediately, even during a fast sweep.
+export function turnMouse(p,dx,dy){
+ const span=max(abs(dx),abs(dy))
+ if(!(span>0&&span<=180))return false
+ p.yaw-=dx*.00265
+ p.tilt=min(.91,max(-1.13,p.tilt+dy*.00265))
+ return true
+}
 export const starts=[
  ['Площадь',-1.7,1.7,-.34,-.075],
  ['Самокаты',10.05,2.01,-1.13,.134],
