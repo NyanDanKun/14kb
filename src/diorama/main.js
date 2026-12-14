@@ -661,3 +661,4 @@ function init(){
 city.addEventListener('webglcontextlost',e=>{e.preventDefault();render=null;document.body.classList.remove('ready')})
 city.addEventListener('webglcontextrestored',init)
 init()
+if(location.hash==='#rating')openSection('rating')

@@ -45,33 +45,44 @@ tokens.projects=(await Promise.all(entries.map(async({row,url,preview})=>{
 // Gallery approval and a published placing are independent decisions.
 const placed=entries.filter(({row})=>Number.isSafeInteger(row.rank)&&row.rank>0)
  .sort((a,b)=>a.row.rank-b.row.rank)
-tokens.rankNote=placed.length?'Сезон 01':'Итогов пока нет'
-tokens.standings=placed.length?placed.map(({row,url})=>
+tokens.rankNote=placed.length?'Сезон 01':'Демо организатора'
+// Organizer demos occupy the tower only until the first official results.
+tokens.standings=placed.map(({row,url})=>
  '<li data-rank="'+row.rank+'"><a href="'+url+'" target="_blank" rel="noopener noreferrer" title="'+escape(row.title)+'"><b>'+row.rank+'</b><span>'+escape(row.title)+'<small>'+escape(row.author)+'</small></span><em>'+Math.ceil(row.bytes/1000)+' КБ ↗</em></a></li>'
-).join(''):['Первое','Второе','Третье'].map((n,i)=>
- '<li data-rank="'+(i+1)+'"><div><b>'+('I'.repeat(i+1))+'</b><span>'+n+' место</span><svg aria-hidden="true"><use href="#award"/></svg></div></li>'
 ).join('')
+const demos=source('src/diorama/rank-demos.html')+
+ '<li data-rank="3"><div><b>3</b><span>Свободно</span><svg aria-hidden="true"><use href="#award"/></svg></div></li>'
 const template=source('src/index.html')
+ .replace('[[standings]]',placed.length?'[[standings]]':demos)
  .replace(/<body\b([^>]*)>/,(_,attrs)=>'<body'+attrs.replace(/\sdata-mood=(?:"[^"]*"|'[^']*'|\S+)/,'')+' data-mood="'+weather+'">')
  .replace('[[intro]]',source('src/diorama/intro.html')).replace('[[controls]]',source('src/diorama/controls.html')).replace(/>\s+</g,'><')
 // Include the weight display itself in the measured page.
 let html,buf,report
 const tried=new Set()
-let separator=','
-for(let pass=0;pass<15;pass++){
+let separator=',',precision=1
+for(let pass=0;pass<26;pass++){
  html=template.replace(/\[\[(\w+)\]\]/g,(_,key)=>tokens[key]??'')
  buf=br(Buffer.from(html))
  report=measure(html,simulation,compiled.metafile,tokens.photo,tokens.preview,buf)
  const mass=Math.round(report.total/1000),poster=Math.round(report.photoBytes/1000)
+ // Start with a whole-KB estimate until the first pass adds the labels.
+ const rated=report.total
+ const tenths=precision&&pass?Math.round(rated/100)/10:Math.round(rated/1000)
+ const cityKB=tenths.toFixed(precision).replace('.',',')
+ const page=report.kb[1]-poster
  const parts=report.kb.join(separator)
- if(tokens.parts===parts&&tokens.mass===mass&&tokens.poster===poster)break
- // At a half-KB boundary the digits themselves can flip the rounded size
- // back and forth. Retry with an equivalent CSV layout, then remeasure.
- const key=parts+':'+poster
- if(tried.has(key))separator+= ' '
+ if(tokens.parts===parts&&tokens.mass===mass&&tokens.poster===poster&&tokens.cityKB===cityKB)break
+ // The displayed digits affect compression. Retry equivalent separators
+ // before falling back to whole KB for a build that oscillates.
+ const key=parts+':'+poster+':'+cityKB
+ if(tried.has(key)){
+   if(separator.length>2&&precision)precision=0
+   else separator+=' '
+   tried.clear()
+ }
  tried.add(key)
- if(pass===14)throw Error('Unstable city budget')
- Object.assign(tokens,{parts:report.kb.join(separator),mass,poster})
+ if(pass===25)throw Error('Unstable city budget')
+ Object.assign(tokens,{parts:report.kb.join(separator),mass,poster,page,cityKB})
 }
 console.log('Estimated KB',report.kb,'of which room preview',tokens.poster)
 const pre=un(buf.subarray(0,14000),{finishFlush:constants.BROTLI_OPERATION_FLUSH}).toString('utf8')

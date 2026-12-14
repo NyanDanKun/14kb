@@ -43,6 +43,12 @@
 #rating li small{display:block;margin:0;overflow:hidden;text-overflow:ellipsis;color:#42535a;font-size:clamp(11px,calc(.2 * var(--unit)),15px)}
 #rating li svg{width:1.38em;height:auto;color:#17293cad}
 #rating li em{font-size:.73em;white-space:nowrap;font-style:normal}
+#rating li .repo{gap:3%;padding-inline:3%;min-height:44px;container-type:inline-size}
+#rating:focus{outline:none}
+@container (max-width:215px){#rating .repo small span{display:none}}
+#rating .repo em{font-size:.9em;text-align:right;font-variant-numeric:tabular-nums}
+#rating .repo em small{color:#11627b;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:310px){#rating li .repo{width:96%}}
 #rating .cab{
  position:absolute;right:calc(.15 * var(--unit));width:calc(.63 * var(--unit));
  top:calc(1.86 * var(--unit));height:calc(.98 * var(--unit));border:2px solid #ffce73;

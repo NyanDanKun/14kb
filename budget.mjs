@@ -5,7 +5,7 @@ import {basename} from 'node:path'
 // objects from another group. The order matches the walkthrough.
 const groups=[
   ['Обложка города',''],
-  ['Сайт и галерея','assembly'],
+  ['Интерфейс города','assembly'],
   ['Рельеф, вода и улицы','canopy district foothills fountain headwaters hillside metro pavement protocols quay ridge river shore square streets'],
   ['Здания','banks civic dispatch downtown facade gallery hall lookout mill oldtown outskirts plant post ranking station suburb uptown'],
   ['Транспорт','bus fleet network ride scooters signals traffic'],

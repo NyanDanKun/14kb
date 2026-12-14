@@ -13,7 +13,7 @@ export function assembly(reduced,state,restore){
  const weights=panel.dataset.parts.split(',').map(Number)
  const steps=[
    ['#ffcc50','Обложка города','Пока загружается 3D-сцена, видна миниатюра города. Вместе с заголовком и первыми стилями она помещается в первые 14 КБ.'],
-   ['#f4acc4','Сайт и галерея','Здесь меню, стили, этот разбор и обложка комнаты. Одна эта картинка весит примерно столько же, сколько код зданий.'],
+   ['#f4acc4','Интерфейс города','Метки над зданиями работают как меню. Фабрика открывает галерею работ, а башня — рейтинг проектов.'],
    ['#4ed7c5','Рельеф и улицы','Реку задаёт кривая. По ней браузер строит берега, а деревья собирает из нескольких простых фигур.'],
    ['#ff9373','Здания','Одна функция рисует целую улицу. Меняем высоту, цвет фасада и число окон, чтобы дома отличались.'],
    ['#83baff','Транспорт','Пять автобусов собраны по одной схеме. Код задаёт маршруты и повороты колёс. Кадры поездки рисует браузер.'],
@@ -33,16 +33,13 @@ export function assembly(reduced,state,restore){
    }
  }
  function setup(){
-   // Reuse the two existing data URLs. No new poster or scene is loaded.
-   for(const [selector,target,alt] of [
-     ['#preview','.cityCover div','Панорама города'],
-     ['#exhibition .photo img','.roomCover','Гостиная со шторами']
-   ]){
-     const cover=document.createElement('img')
-     cover.src=$(selector).src
-     cover.alt=alt
-     panel.querySelector(target).prepend(cover)
-   }
+   // The second step adds the real city labels to the same first-frame image.
+   const cover=document.createElement('img'),keys=panel.querySelector('.mapKeys')
+   cover.src=$('#preview').src
+   cover.alt='Панорама города'
+   keys.parentNode.prepend(cover)
+   keys.querySelector('strong').prepend($('.brand svg').cloneNode(true))
+   for(const id of ['museum','depot','tower'])keys.append($('#'+id+' span').cloneNode(true))
    steps.forEach(([color,name],i)=>{
      add(i,weights[i])
      const b=document.createElement('button')
@@ -60,10 +57,19 @@ export function assembly(reduced,state,restore){
    }
  }
  function fly(i){
-   for(const el of cells)for(const a of el.getAnimations())a.cancel()
+   for(const a of panel.getAnimations({subtree:true}))a.cancel()
    if(reduced)return
    const box=grid.getBoundingClientRect(),{W,H}=state()
-   const small=W<760&&H>W,cover=i<2&&panel.querySelectorAll('figure')[i].getBoundingClientRect()
+   const small=W<760&&H>W,cover=i<2&&panel.querySelector('figure').getBoundingClientRect()
+   if(i===1){
+     const keys=panel.querySelector('.mapKeys')
+     keys.parentNode.querySelector('img').animate({top:['4%','25%']},{duration:650,easing:'ease-in-out'})
+     let delay=410
+     for(const control of [keys.firstElementChild,...keys.querySelectorAll('span+span'),keys.children[1]]){
+       control.animate({opacity:[0,1],scale:['.65','1']},{delay,duration:300,fill:'backwards',easing:'ease-out'})
+       delay+=245
+     }
+   }
    const tx=cover?cover.x+cover.width/2:W*(small?.5:.63),ty=cover?cover.y+cover.height/2:H*(small?.52:.45)
    let n=0
    for(const el of cells)if(+el.dataset.part===i){
@@ -97,7 +103,7 @@ export function assembly(reduced,state,restore){
      else select(index+1,true)
    }else{
      playing=!playing;manual=false;previous=0;label();redraw()
-     for(const dot of cells)for(const a of dot.getAnimations())playing?a.play():a.pause()
+     for(const a of panel.getAnimations({subtree:true}))playing?a.play():a.pause()
    }
  }
  const next=d=>select((index+d+count)%count,false)
@@ -124,7 +130,7 @@ export function assembly(reduced,state,restore){
    }
    panel.style.setProperty('--progress',((index+elapsed/duration)/count))
    if(index===2)document.body.style.setProperty('--reveal',(reduced?100:100*clamp((elapsed-300)/1510))+'%')
-   // Only the last five stages need WebGL. The two covers have no backdrop.
+   // Only the last five stages need WebGL. The two intro steps have no backdrop.
    if(index>=2)draw(index-1,elapsed/1000)
    if(manual&&elapsed>=(index===last?4000:2500))manual=false
    if((playing||manual)&&!document.hidden)redraw()

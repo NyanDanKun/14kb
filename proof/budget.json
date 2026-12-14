@@ -1,42 +1,42 @@
 {
   "kb": [
-    9,
-    65,
+    8,
+    66,
     28,
     37,
     8,
     31,
     17
   ],
-  "total": 194647,
-  "photoBytes": 37485,
+  "total": 195048,
+  "photoBytes": 37440,
   "sections": {
-    "html": 24883,
-    "simulation": 123989,
+    "html": 25385,
+    "simulation": 124123,
     "photo": 37565,
     "preview": 8627
   },
   "report": [
     {
       "name": "Обложка города",
-      "kb": 9,
-      "estimatedBytes": 8609,
+      "kb": 8,
+      "estimatedBytes": 8598,
       "minifiedJsBytes": 0,
       "files": {}
     },
     {
-      "name": "Сайт и галерея",
-      "kb": 65,
-      "estimatedBytes": 65042,
-      "minifiedJsBytes": 6801,
+      "name": "Интерфейс города",
+      "kb": 66,
+      "estimatedBytes": 65610,
+      "minifiedJsBytes": 7167,
       "files": {
-        "assembly.js": 6801
+        "assembly.js": 7167
       }
     },
     {
       "name": "Рельеф, вода и улицы",
       "kb": 28,
-      "estimatedBytes": 27960,
+      "estimatedBytes": 27920,
       "minifiedJsBytes": 69725,
       "files": {
         "quay.js": 3833,
@@ -59,7 +59,7 @@
     {
       "name": "Здания",
       "kb": 37,
-      "estimatedBytes": 36679,
+      "estimatedBytes": 36627,
       "minifiedJsBytes": 91468,
       "files": {
         "gallery.js": 12861,
@@ -84,7 +84,7 @@
     {
       "name": "Транспорт",
       "kb": 8,
-      "estimatedBytes": 8311,
+      "estimatedBytes": 8299,
       "minifiedJsBytes": 20726,
       "files": {
         "network.js": 2824,
@@ -99,8 +99,8 @@
     {
       "name": "Прогулка и игры",
       "kb": 31,
-      "estimatedBytes": 31349,
-      "minifiedJsBytes": 78175,
+      "estimatedBytes": 31320,
+      "minifiedJsBytes": 78215,
       "files": {
         "look.js": 1407,
         "arcade-model.js": 3698,
@@ -115,13 +115,13 @@
         "hunt.js": 6390,
         "visits.js": 8097,
         "walk.js": 12470,
-        "main.js": 17342
+        "main.js": 17382
       }
     },
     {
       "name": "Графика и свет",
       "kb": 17,
-      "estimatedBytes": 16697,
+      "estimatedBytes": 16673,
       "minifiedJsBytes": 41637,
       "files": {
         "model.js": 4708,
